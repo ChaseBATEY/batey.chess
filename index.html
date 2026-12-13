@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="board-area">
+      <div class="player-bar" id="topBar">
+        <div class="avatar" id="topAvatar"></div>
+        <div class="pinfo">
+          <div class="pname" id="topName"></div>
+          <div class="captured" id="topCaptured"></div>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Chess board"></div>
+        <div id="promo" class="promo hidden"></div>
+        <div id="overlay" class="overlay hidden">
+          <div class="result-card">
+            <h2 id="resultTitle"></h2>
+            <p id="resultReason"></p>
+            <button id="againBtn" class="btn primary">Play again</button>
+            <button id="reviewBtn" class="btn">View board</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-bar" id="bottomBar">
+        <div class="avatar" id="bottomAvatar"></div>
+        <div class="pinfo">
+          <div class="pname" id="bottomName"></div>
+          <div class="captured" id="bottomCaptured"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h1><span class="logo">&#9822;&#xFE0E;</span> Chess</h1>
+
+      <div class="tabs" id="modeTabs">
+        <button data-mode="bot">&#129302; vs Computer</button>
+        <button data-mode="friend">&#129309; vs Friend</button>
+      </div>
+
+      <div id="botSettings" class="settings">
+        <div class="row">
+          <label for="elo">Bot strength</label>
+          <span class="elo-val"><b id="eloVal">800</b> <span id="eloTier" class="tier"></span></span>
+        </div>
+        <input type="range" id="elo" min="100" max="2500" step="50" value="800">
+        <div class="row ticks"><span>100</span><span>1300</span><span>2500</span></div>
+        <label>Play as</label>
+        <div class="seg" id="colorSeg">
+          <button data-color="w">White</button>
+          <button data-color="r">Random</button>
+          <button data-color="b">Black</button>
+        </div>
+      </div>
+
+      <div id="friendSettings" class="settings hidden">
+        <label class="check"><input type="checkbox" id="autoFlip"> Flip board after each move</label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="sound"> Sound</label>
+
+      <button id="newGame" class="btn primary wide">New Game</button>
+      <div id="applyHint" class="hint-text hidden">Settings change on the next New Game.</div>
+
+      <div class="status" id="status"></div>
+      <div class="moves" id="moves"></div>
+
+      <div class="controls">
+        <button id="undoBtn" class="btn" title="Take back">&#8630; Undo</button>
+        <button id="flipBtn" class="btn" title="Flip board">&#8645; Flip</button>
+        <button id="resignBtn" class="btn" title="Resign">&#9873; Resign</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="chess.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
